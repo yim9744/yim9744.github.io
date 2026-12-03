@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head><link rel="icon" type="image/svg+xml" href="assets/favicon-im.svg">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="사용자의 문제에서 출발해 데이터와 AI로 해결 방법을 탐색하는 임정현의 포트폴리오">
+<title>CGV 좌석 감시 도우미 | 임정현 포트폴리오</title>
+<link rel="stylesheet" href="style.css?v=15">
+</head>
+<body id="top"><header class="header"><div class="wrap nav"><a class="brand" href="index.html"><img class="site-logo" src="assets/portfolio-logo.png?v=2" alt="임정현 포트폴리오"></a><nav aria-label="주 메뉴"><a href="index.html#projects">프로젝트</a><a href="index.html#about">소개</a><a href="index.html#experience">경험과 역량</a><a href="index.html#contact">연락하기</a></nav><a class="nav-contact" href="https://app.notion.com/p/269aa15301b782aba81001c154f7a950" target="_blank" rel="noopener">Notion</a></div></header><main class="wrap project-page"><a class="project-back" href="index.html#personal">사이드 프로젝트 목록으로</a><article class="case case-long" id="cgv"><header class="story-header"><div class="eyebrow">SIDE PROJECT</div><h1>CGV 좌석 감시 도우미</h1><p>프로젝트의 문제, 과정과 결과</p></header><div class="story-content"><figure class="story-figure"><button type="button" class="image-open" aria-label="CGV 좌석 감시 도우미 로고 크게 보기"><img src="assets/p3-0.png" alt="CGV 좌석 감시 도우미 로고" loading="lazy"></button></figure>
+<p class="story-intro">원하는 좌석을 찾기 위한 CGV 좌석 감시 도우미</p>
+<h2>프로젝트 개요</h2>
+<ul>
+<li>유형: 사이드 프로젝트 · 바이브코딩</li>
+<li>작업 방식: 요구사항 정의, 실제 예매 흐름 설명, AI와 기능 개선 및 감시 상태 확인</li>
+<li>결과물: Chrome 확장 프로그램 기반 좌석 감시 프로토타입</li>
+<li>상태: 임영웅 용산 IMAX 예매 성공. 두 작품의 티켓 가격이 달라 설정된 CGV 관람권을 사용할 수 없는 결제 방식이 있었으며, 듄 3의 실제 자동 예매 완료는 미검증.</li>
+</ul>
+<h2>문제와 목표</h2>
+<p>인기 상영관의 잔여석 수만으로는 원하는 시간에 실제로 붙어 있는 두 자리를 찾기 어려운 상황. 상영 조건과 좌석 우선순위를 실행 가능한 규칙으로 정리하고, 반복 조회부터 조건 확인·결제 요청까지의 흐름을 AI와 함께 구체화</p>
+<h2>나의 역할</h2>
+<ul>
+<li>듄: 파트 3 / 용산아이파크몰 IMAX의 2026년 12월 19일·20일, 13:00~20:00 시작 회차를 감시 대상으로 정의</li>
+<li>좌석 우선순위·실제 연석 조건·IMAX 관람권 2매·최종 0원 확인·기존 H41·H42 예매 유지 등 예매 조건 구체화</li>
+<li>실제 예매 화면과 상태 변화를 설명하고 AI와 반복적으로 기능·화면 개선</li>
+<li>날짜별 감시 상태와 실제 결제 화면 확인, 가상 테스트와 실제 환경 검증 결과를 구분해 기록</li>
+</ul>
+<section class="demo-video"><h2>시연 영상</h2><p>CGV 좌석 감시 도우미의 포트폴리오용 가상 시연입니다.</p><video controls preload="metadata" playsinline aria-label="CGV 좌석 감시 도우미 시연 영상"><source src="assets/cgv-demo.mp4" type="video/mp4">브라우저에서 영상을 재생할 수 없습니다. <a href="assets/cgv-demo.mp4">시연 영상 다운로드</a></video></section>
+<h2>구현 흐름</h2>
+<ol>
+<li>날짜별 별도 탭에서 감시 시작 및 30분마다 대상 회차 조회</li>
+<li>모든 회차에서 1순위 H열부터 뒤쪽의 16~29번을 먼저 확인하고, 없으면 2순위 F~P열의 8~37번 탐색</li>
+<li>좌석 번호와 화면 좌표를 함께 확인해 통로를 사이에 둔 좌석 제외. 선점 안내 시 좌석표 갱신 후 재시도</li>
+<li>일반 2명과 좌석 선택 확인 → 관람권 2매, 영화·극장·날짜·시간·인원 및 최종금액 0원 확인 → 약관 동의 및 결제 요청</li>
+<li>중복 결제 요청 방지. 실제 확정 여부는 CGV 예매 내역에서 확인 필요</li>
+<li>다른 영화의 수동 테스트에서는 좌석 선택 후 결제 수단 화면까지 이동. 관람권 적용과 최종 결제는 직접 진행</li>
+</ol>
+<h2>문제 해결과 개선</h2>
+<ul>
+<li><b>회차 변경 시 인원 초기화:</b> 회차마다 일반 2명을 다시 선택하고 선택 상태를 확인하도록 개선</li>
+<li><b>번호만으로는 연석 여부 판단 불가:</b> 좌석 번호와 화면상 위치를 함께 확인해 통로를 건너뛰는 조합 제외</li>
+<li><b>감시 버튼의 낮은 발견성:</b> 큰 노란 버튼으로 변경하고 감시 패널을 좌석 선택 도우미 아래에 배치</li>
+<li><b>결제 흐름 중단 및 중복 위험:</b> 0원·회차 확인 후 약관 동의와 결제 요청 단계 추가. 요청 이력이 있으면 재요청을 중단하도록 개선</li>
+<li><b>인원 선택 확인 지연:</b> 실제 화면에서 2명이 선택됐지만 시간 초과가 표시된 사례 확인. 대기 시간을 늘리고 시간 초과 전 선택 상태를 다시 확인하도록 보완. 원인과 실환경 개선 효과는 추가 검증 필요</li>
+<li><b>예상과 다른 연석 선택:</b> H20 클릭 시 예상한 H20·H21 대신 H19·H20이 선택돼 감시가 중단된 사례 확인. 실제 선택 결과가 기존 좌석표에서 확인한 연석이고 같은 우선순위 조건을 충족하면 기록 후 진행하도록 개선. 범위 밖이나 후순위 좌석은 거부하며 실환경 재검증 필요</li>
+</ul>
+<h2>운영 중 발견한 문제와 개선: 날짜별 감시 기록</h2>
+<ul>
+<li><b>문제:</b> 감시가 멈춘 것 같다는 문의가 있었지만 기존 화면에는 이전 중단 사유와 상세 진행 기록이 없어 원인 확인이 어려운 상황. 확인 당시 두 탭은 모두 감시 중이었으며 ‘감시 중지’ 버튼은 감시를 멈추는 기능</li>
+<li><b>개선:</b> 0.4.7에 날짜별 기록 기능을 추가해 시작·조회 단계·오류 메시지·사용자 중지·좌석 선택 전환·페이지 이탈 감지를 브라우저에 저장. 최근 20개를 보관하고 감시창에 최근 5개 표시</li>
+<li><b>검증과 한계:</b> 기록 기능은 가상 테스트를 통과했으나 새 버전의 실제 CGV 탭 운영은 미확인. 기존 중단 사유는 복구할 수 없으며, 갑작스러운 종료나 절전의 정확한 원인은 기록되지 않을 수 있음</li>
+</ul>
+<h2>검증 결과와 한계</h2>
+<ul>
+<li>좌석 우선순위·결제 조건·중복 방지·오류 기록과 좌석 선택 재시도에 관한 가상 테스트 작성. 실제 예매 성공이나 개선 기능의 실환경 검증을 의미하지는 않음</li>
+<li>2026년 11월 25일 오후 6시부터 감시를 켜 둔 뒤 26일 아침 동작 상태 확인. 이후 19일·20일 탭의 최근 조회·재조회 대기와 실제 결제 화면의 0원·약관 항목 확인. 매 회차가 빠짐없이 실행됐는지는 기록이 없어 확인 불가</li>
+<li>임영웅 용산 IMAX 예매 성공. 두 작품은 티켓 가격과 결제 방식이 달라 설정된 CGV 관람권을 사용할 수 없는 경우가 있었음. 듄 3의 감시부터 최종 자동 예매 완료까지 전 과정은 미검증. 결제 요청은 예매 확정이 아니므로 CGV 예매 내역 확인 필요</li>
+<li>감시를 위해 탭과 브라우저를 열어 두어야 하며 새로고침이나 페이지 이동 후 재시작 필요. 새 기록 기능의 실제 운영과 예매 완료 확인은 향후 과제</li>
+</ul>
+<h2>배운 점</h2>
+<p>사용자의 언어로 정한 조건을 실행 가능한 규칙으로 바꾸고 실제 사용 후 드러난 불편을 AI와 반복 개선. 구현 여부·가상 테스트 결과·실제 서비스에서 확인한 사실을 구분해 판단하는 중요성 확인</p></div></article>
+<a class="project-back project-back-bottom" href="index.html#personal">사이드 프로젝트 목록으로</a></main><footer><div class="wrap footer"><b><img class="site-logo" src="assets/portfolio-logo.png?v=2" alt="임정현 포트폴리오"></b><span>© 2026 임정현. 사용자에게 필요한 경험을 고민합니다.</span><a href="#top">맨 위로</a></div></footer><dialog id="image-viewer" class="image-viewer" aria-label="이미지 크게 보기"><button type="button" class="viewer-close" aria-label="이미지 닫기">×</button><img alt=""></dialog><script src="image-viewer.js" defer></script></body></html>

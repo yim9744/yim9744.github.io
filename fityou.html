@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head><link rel="icon" type="image/svg+xml" href="assets/favicon-im.svg">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="사용자의 문제에서 출발해 데이터와 AI로 해결 방법을 탐색하는 임정현의 포트폴리오">
+<title>Fit You | 임정현 포트폴리오</title>
+<link rel="stylesheet" href="style.css?v=15">
+</head>
+<body id="top"><header class="header"><div class="wrap nav"><a class="brand" href="index.html"><img class="site-logo" src="assets/portfolio-logo.png?v=2" alt="임정현 포트폴리오"></a><nav aria-label="주 메뉴"><a href="index.html#projects">프로젝트</a><a href="index.html#about">소개</a><a href="index.html#experience">경험과 역량</a><a href="index.html#contact">연락하기</a></nav><a class="nav-contact" href="https://app.notion.com/p/269aa15301b782aba81001c154f7a950" target="_blank" rel="noopener">Notion</a></div></header><main class="wrap project-page"><a class="project-back" href="index.html#projects">프로젝트 목록으로</a><article class="case case-long" id="fityou"><header class="story-header"><div class="eyebrow">TEAM PROJECT</div><h1>Fit You</h1><p>프로젝트의 문제, 과정과 결과</p></header><div class="story-content"><figure class="story-figure"><button type="button" class="image-open" aria-label="Fit You 로고 크게 보기"><img src="assets/p1-0.png" alt="Fit You 로고" loading="lazy"></button></figure>
+<p class="story-intro">Fit You — 상품·리뷰 데이터로 온라인 아우터 사이즈 선택 지원</p>
+<p>온라인 아우터 구매 시 사이즈 선택을 돕는 서비스. 상품·리뷰 데이터를 바탕으로 추천 사이즈와 판단 근거를 상품 페이지에서 확인하도록 기획.</p>
+<p>상품·리뷰 데이터 수집, 팀원 간 협업 조율 및 기획 문서 개선.</p>
+<h2>프로젝트 개요</h2>
+<ul>
+<li>기간: 2026.09.02 ~ 2026.10.16</li>
+<li>인원: 6명</li>
+<li>나의 역할: 부팀장 / 상품·리뷰 데이터 수집과 Selenium 크롤링, 협업 조율, 기획 문서 개선</li>
+</ul>
+<h2>해결하려던 문제</h2>
+<p>브랜드마다 다른 사이즈와 핏 때문에 온라인 구매자는 여러 리뷰와 실측표를 직접 비교해야 하는 상황. 특히 리뷰가 부족한 상품은 사이즈를 판단할 근거가 부족. 팀은 상품 페이지에서 추천 사이즈와 판단 근거를 함께 확인하는 Chrome 확장 프로그램을 기획·구현</p>
+<h2>나의 주요 업무</h2>
+<ul>
+<li>Selenium을 활용한 분석·추천용 상품 및 리뷰 데이터 수집</li>
+<li>팀장 지원 및 팀원의 진행 상황·작업 방향 조율</li>
+<li>팀원의 의견 공유 유도 및 질문을 통한 모호한 기획 내용 구체화</li>
+<li>기획 문서의 불필요한 내용 정리 및 흐름·표현 개선</li>
+</ul>
+<h3>데이터 수집·정제 규모</h3>
+<figure class="story-figure"><button type="button" class="image-open" aria-label="Fit You 데이터 수집·정제 규모 크게 보기"><img src="assets/p1-1.png" alt="Fit You 데이터 수집·정제 규모" loading="lazy"></button></figure>
+<h2>수집한 고객 의견을 서비스 요구로 연결</h2>
+<h3>1. 분석을 위한 기초자료 확보</h3>
+<p>상품·리뷰 데이터를 수집해 사용자 불편 분석과 사이즈 추천 방식 검토에 필요한 기초자료 확보. 팀 분석 결과, 중복 제거 리뷰 3,514건 중 사이즈 불만 리뷰는 793건으로 약 22.6%</p>
+<p>리뷰 본문의 환불·교환·반품 언급 비율은 사이즈 불만 그룹이 정사이즈 그룹보다 약 2배 높음. 실제 반품률이 아닌 텍스트 언급 비율 비교</p>
+<h3>리뷰 토픽 분석</h3>
+<figure class="story-figure"><button type="button" class="image-open" aria-label="리뷰 토픽 분석 크게 보기"><img src="assets/p1-2.png" alt="리뷰 토픽 분석" loading="lazy"></button></figure>
+<h3>2. 팀의 분석·기획 연결 과정</h3>
+<ul>
+<li>브랜드·상품별 사이즈 차이: 후기의 5단계 응답을 -2~+2 사이즈 경향 값으로 정리</li>
+<li>리뷰 부족 상품의 정보 공백: 브랜드·카테고리 모델로 예측값을 보완하고 화면에서 데이터 기준 구분</li>
+<li>기장·소매 등 부위별 불편: 구매한 옷과 상품의 실측을 cm 단위로 비교</li>
+<li>다양한 판매 표기: 번호 사이즈, FREE 등 실제 판매 옵션을 반영하고 미판매 시 경고</li>
+</ul>
+<p>기획 문서 검토와 팀 의견 조율 과정에서 모호한 내용을 확인하고 서비스 설명 정리</p>
+<h3>3. 사이즈 추천 흐름 설계</h3>
+<p>선호 핏과 기준 사이즈 선택 → 후기 데이터의 충분 여부에 따라 실제 후기 점수 또는 브랜드·카테고리 예측값 활용 → 실측표·판매 옵션 확인 후 추천 사이즈와 근거 제공. 추천 사이즈가 미판매 중인 경우 경고와 판매 사이즈 목록 안내</p>
+<h3>플로우차트</h3>
+<figure class="story-figure"><button type="button" class="image-open" aria-label="사이즈 추천 흐름도 크게 보기"><img src="assets/p1-3.png" alt="사이즈 추천 흐름도" loading="lazy"></button></figure>
+<h2>서비스 결과와 확인된 성과</h2>
+<h3>팀의 구현 결과</h3>
+<p>상품 페이지의 구매 버튼 아래에 추천 위젯을 배치해 선호 핏과 기준 사이즈 변경 지원. 추천 결과와 구매한 옷의 실측 비교를 함께 제공하고, 실제 판매 옵션과 맞지 않는 경우 경고 표시</p>
+<h3>서비스 시연 영상</h3>
+<p>무신사 상품 페이지에서 Fit You 위젯의 사용 흐름을 확인할 수 있습니다.</p>
+<div class="demo-video"><video controls playsinline preload="metadata"><source src="assets/fityou-demo.mp4" type="video/mp4">브라우저에서 영상을 재생할 수 없습니다. <a href="assets/fityou-demo.mp4">시연 영상 다운로드</a></video></div>
+<h3>추천 기준 변경과 실측 비교 화면</h3>
+<figure class="story-figure"><button type="button" class="image-open" aria-label="추천 기준 변경과 실측 비교 화면 크게 보기"><img src="assets/p1-4.png" alt="추천 기준 변경과 실측 비교 화면" loading="lazy"></button></figure>
+<h3>사용자 경험의 변화</h3>
+<div class="table-scroll"><table><tbody>
+<tr><td>기존 구매 과정</td><td>팀이 제안·구현한 방식</td></tr>
+<tr><td>여러 리뷰를 읽고 사이즈를 추측</td><td>후기 응답 경향과 추천 근거를 위젯에서 확인</td></tr>
+<tr><td>브랜드마다 다른 사이즈 표기를 직접 해석</td><td>실제 판매 라벨을 반영해 안내</td></tr>
+<tr><td>실측표와 기존 옷을 수동 비교</td><td>구매한 옷과 부위별 cm 차이를 화면에서 비교</td></tr>
+</tbody></table></div>
+<figure class="story-figure"><button type="button" class="image-open" aria-label="유사 서비스 비교 크게 보기"><img src="assets/p1-5.png" alt="유사 서비스 비교" loading="lazy"></button></figure>
+<h3>사용자 경험 Before / After</h3>
+<figure class="story-figure"><button type="button" class="image-open" aria-label="사용자 경험 전후 비교 크게 보기"><img src="assets/p1-6.png" alt="사용자 경험 전후 비교" loading="lazy"></button></figure>
+<h3>정량적으로 확인한 결과 — 팀 기준</h3>
+<ul>
+<li>정제·확정 상품 4,449개</li>
+<li>브랜드 485개, 카테고리 15개</li>
+<li>중복 제거 리뷰 3,514건 중 사이즈 불만 리뷰 793건, 약 22.6%</li>
+</ul>
+<p>수집·분석 규모와 프로토타입 구현을 성과로 제시. 추천 정확도·구매 전환율 향상·실제 반품 감소율은 미측정</p>
+<figure class="story-figure"><button type="button" class="image-open" aria-label="한계와 후속 검증 크게 보기"><img src="assets/p1-7.png" alt="한계와 후속 검증" loading="lazy"></button></figure>
+<h3>회고 | KPT</h3>
+<ul>
+<li><b>Keep:</b> 분석에 필요한 데이터 확보와 기획 문서 정리, 팀원 간 의견 공유를 함께 챙기는 방식</li>
+<li><b>Problem:</b> 프로토타입 작동 확인 이후 추천 적중과 사용자 이해도를 별도로 검증할 필요가 있음</li>
+<li><b>Try:</b> 사용자 테스트로 사이즈 결정 시간·추천 근거 이해도를 확인하고, 구매 후 실제 착용 결과와 추천을 비교</li>
+</ul>
+<p><a href="https://github.com/dudqls4796/Fit-You-widget" target="_blank" rel="noopener">프로젝트 GitHub 보기</a></p>
+<h3>발표 자료</h3>
+<p>프로젝트의 기획과 데이터 분석 과정을 발표 자료에서 확인할 수 있습니다.</p>
+<p><a href="assets/fityou-presentation.pdf" target="_blank" rel="noopener">발표 자료 보기 (PDF)</a></p>
+</div></article>
+<a class="project-back project-back-bottom" href="index.html#projects">프로젝트 목록으로</a></main><footer><div class="wrap footer"><b><img class="site-logo" src="assets/portfolio-logo.png?v=2" alt="임정현 포트폴리오"></b><span>© 2026 임정현. 사용자에게 필요한 경험을 고민합니다.</span><a href="#top">맨 위로</a></div></footer><dialog id="image-viewer" class="image-viewer" aria-label="이미지 크게 보기"><button type="button" class="viewer-close" aria-label="이미지 닫기">×</button><img alt=""></dialog><script src="image-viewer.js" defer></script></body></html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head><link rel="icon" type="image/svg+xml" href="assets/favicon-im.svg">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="사용자의 문제에서 출발해 데이터와 AI로 해결 방법을 탐색하는 임정현의 포트폴리오">
+<title>Discord TTS Bot | 임정현 포트폴리오</title>
+<link rel="stylesheet" href="style.css?v=15">
+</head>
+<body id="top"><header class="header"><div class="wrap nav"><a class="brand" href="index.html"><img class="site-logo" src="assets/portfolio-logo.png?v=2" alt="임정현 포트폴리오"></a><nav aria-label="주 메뉴"><a href="index.html#projects">프로젝트</a><a href="index.html#about">소개</a><a href="index.html#experience">경험과 역량</a><a href="index.html#contact">연락하기</a></nav><a class="nav-contact" href="https://app.notion.com/p/269aa15301b782aba81001c154f7a950" target="_blank" rel="noopener">Notion</a></div></header><main class="wrap project-page"><a class="project-back" href="index.html#personal">사이드 프로젝트 목록으로</a><article class="case case-long" id="discord"><header class="story-header"><div class="eyebrow">SIDE PROJECT</div><h1>Discord TTS Bot</h1><p>프로젝트의 문제, 과정과 결과</p></header><div class="story-content">
+<figure class="story-figure"><button type="button" class="image-open" aria-label="Discord 로고 크게 보기"><img src="assets/discord-logo.svg" alt="Discord 로고" loading="lazy"></button></figure>
+<p class="story-intro">텍스트 채팅을 음성으로 전하는 디스코드 봇, poporo</p>
+<h2>프로젝트 개요</h2><p>디스코드 음성 채널에서 텍스트 채팅도 함께 들을 수 있도록, 채팅을 한국어 음성으로 변환해 재생하는 봇.</p>
+<ul><li>유형: 사이드 프로젝트</li><li>결과물: 디스코드 TTS 봇 poporo</li><li>사용 기술: Python · discord.py · gTTS · FFmpeg</li></ul>
+<h2>주요 기능</h2><ul><li><strong>음성 채널 참여:</strong> <code>!join</code> 명령어로 사용자가 접속한 채널에 봇 연결.</li><li><strong>채팅 음성 변환:</strong> 봇이 연결된 상태에서 일반 채팅을 한국어 음성으로 변환·재생.</li><li><strong>문장 읽기:</strong> <code>!tts 내용</code> 명령어로 원하는 문장을 음성으로 재생.</li><li><strong>채널 퇴장:</strong> <code>!leave</code> 명령어로 봇 연결 종료.</li></ul>
+<h2>동작 흐름</h2><p>음성 채널 접속 → 봇 호출 → 채팅 입력 → 음성 파일 변환 → 음성 채널 재생</p>
+<h2>핵심 구현</h2><p>디스코드 명령으로 사용자의 음성 채널에 봇을 연결하고 입력한 문장을 한국어 음성 파일로 변환·재생하도록 구성.</p>
+<h3>음성 채널 연결</h3><p>명령을 보낸 사용자의 음성 채널 확인 후, 봇이 연결되지 않은 경우 해당 채널에 참여.</p>
+<pre class="code-sample"><code>@bot.command()
+async def join(ctx):
+    if ctx.author.voice:
+        channel = ctx.author.voice.channel
+        if not ctx.voice_client:
+            await channel.connect()
+    else:
+        await ctx.send("음성 채널에 먼저 접속해 주세요!")</code></pre>
+<h3>텍스트를 음성으로 재생</h3><p>입력된 문장을 gTTS로 한국어 음성 파일로 변환하고 FFmpeg를 통해 연결된 음성 채널에서 재생.</p>
+<pre class="code-sample"><code>tts_obj = gTTS(text=text, lang='ko')
+tts_obj.save("tts.mp3")
+
+if not vc.is_playing():
+    vc.play(discord.FFmpegPCMAudio(
+        "tts.mp3", executable="ffmpeg.exe"
+    ))</code></pre>
+<p class="story-caption">이해를 돕기 위해 실제 코드의 핵심 부분 발췌.</p>
+<h2>봇 프로필과 테스트 기록</h2><p>디스코드에 등록한 poporo 봇의 프로필과 명령어 테스트 기록. 화면에서 TTS 명령에 대한 봇의 응답과 퇴장 안내 확인.</p><figure class="story-figure discord-screen"><button type="button" class="image-open" aria-label="poporo 디스코드 봇 프로필 크게 보기"><img src="assets/discord-profile.png" alt="poporo 디스코드 봇 프로필" loading="lazy"></button><figcaption>디스코드에 등록한 poporo 봇 프로필</figcaption></figure><figure class="story-figure discord-screen"><button type="button" class="image-open" aria-label="TTS 명령어와 응답 테스트 기록 크게 보기"><img src="assets/discord-test-1.png" alt="TTS 명령어와 응답 테스트 기록" loading="lazy"></button><figcaption>TTS 명령어 입력 및 봇 응답 테스트</figcaption></figure><figure class="story-figure discord-screen"><button type="button" class="image-open" aria-label="TTS 및 퇴장 명령 테스트 기록 크게 보기"><img src="assets/discord-test-2.png" alt="TTS 및 퇴장 명령 테스트 기록" loading="lazy"></button><figcaption>TTS 명령어와 음성 채널 퇴장 안내 테스트</figcaption></figure><h2>한계와 개선 방향</h2><p>현재는 봇 프로그램이 실행 중인 개인 컴퓨터가 켜져 있어야 사용 가능. 향후 클라우드 서버에 배포해 개인 컴퓨터가 꺼져 있어도 봇을 이용할 수 있도록 개선 예정.</p></div></article><a class="project-back project-back-bottom" href="index.html#personal">사이드 프로젝트 목록으로</a></main><footer><div class="wrap footer"><b><img class="site-logo" src="assets/portfolio-logo.png?v=2" alt="임정현 포트폴리오"></b><span>© 2026 임정현. 사용자에게 필요한 경험을 고민합니다.</span><a href="#top">맨 위로</a></div></footer><dialog id="image-viewer" class="image-viewer" aria-label="이미지 크게 보기"><button type="button" class="viewer-close" aria-label="이미지 닫기">×</button><img alt=""></dialog><script src="image-viewer.js" defer></script></body></html>
