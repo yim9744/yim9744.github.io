@@ -468,7 +468,7 @@ body{background:#f6f7f9;color:#20242b}
 
 /* Portfolio brand image, sized consistently in navigation and footers. */
 .brand{display:inline-flex;align-items:center;flex-shrink:0}
-.site-logo{display:block;width:120px;height:40px;object-fit:contain;filter:grayscale(1) brightness(2.5)}
+.site-logo{display:block;width:120px;height:40px;object-fit:contain;filter:none}
 .footer .site-logo,.footer-bottom .site-logo{width:105px;height:35px}
 @media(max-width:720px){.brand .site-logo{width:90px;height:30px}.footer .site-logo,.footer-bottom .site-logo{width:90px;height:30px}}
 
