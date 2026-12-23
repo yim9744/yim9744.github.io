@@ -493,3 +493,5 @@ body{background:#f6f7f9;color:#20242b}
 .resume .certificate-popover img{display:block;width:100%;height:auto;border-radius:5px}
 .resume .certificate-popover span{display:block;margin:8px 2px 0;font-size:13px;color:#66717d}
 @media(max-width:600px){.resume .certificate-popover{position:static;width:min(100%,420px);margin-top:10px}.resume .certifications li:has(.certificate-preview[open]){flex-wrap:wrap}}
+
+.resume .award-link{min-width:0;color:#303943;text-decoration:underline;text-decoration-color:#bac2cc;text-underline-offset:4px}
