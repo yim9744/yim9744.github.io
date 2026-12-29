@@ -9,6 +9,7 @@
 <body id="top"><header class="header"><div class="wrap nav"><a class="brand" href="index.html"><img class="site-logo" src="assets/portfolio-logo-purple.svg" alt="임정현 포트폴리오"></a><nav aria-label="주 메뉴"><a href="index.html#projects">프로젝트</a><a href="index.html#about">소개</a><a href="index.html#experience">경험과 역량</a><a href="index.html#contact">연락하기</a></nav><a class="nav-contact" href="https://app.notion.com/p/269aa15301b782aba81001c154f7a950" target="_blank" rel="noopener">Notion</a></div></header><main class="wrap project-page"><a class="project-back" href="index.html#projects">프로젝트 목록으로</a><article class="case case-long" id="dice"><header class="story-header"><div class="eyebrow">TEAM PROJECT</div><h1>DICE</h1><p>프로젝트의 문제, 과정과 결과</p></header><div class="story-content"><figure class="story-figure"><button type="button" class="image-open" aria-label="DICE 로고 크게 보기"><img src="assets/p0-0.png" alt="DICE 로고" loading="lazy"></button></figure>
 <p class="story-intro">검색부터 이슈의 흐름까지, 뉴스 리서치 경험을 설계하다</p>
 <p>동아일보 기자의 후속 취재를 돕는 AI 뉴스 검색·이슈 타임라인 서비스. 정확한 기사 제목이나 날짜를 몰라도 키워드와 사건 설명을 바탕으로 관련 보도와 시간 흐름 탐색</p>
+<p><a href="#dice-demo">최종 시연 영상 보기</a></p>
 <p>기획 당시의 독립형 UI 시안은 예시 데이터로 구성. <a href="#dice-screens">아래 주요 화면</a>에는 테스트 화면과 팀 GitHub에 공개된 실행 화면 수록.</p>
 <h2>프로젝트 개요</h2>
 <ul>
@@ -19,12 +20,12 @@
 <li>활용 도구: React, Tailwind CSS, Vite, AI 도구</li>
 </ul>
 <h2>해결하려던 문제</h2>
-<p>후속 취재를 위해 과거 보도를 찾을 때 정확한 기사 제목이나 날짜가 기억나지 않으면 관련 기사 검색과 사건의 흐름 정리에 어려움 발생.</p>
+<p>후속 취재를 위해 과거 보도를 찾을 때 정확한 기사 제목이나 날짜가 기억나지 않으면 관련 기사 검색과 사건의 흐름 정리에 어려움 발생. 팀 설문에 응답한 기자 8명 중 5명이 ‘관련 없는 검색 결과가 많다’고 응답.</p>
 <p>팀은 기억나는 키워드와 사건 설명으로 뉴스를 검색하고 보도 흐름을 월별 타임라인으로 살펴보는 서비스 기획. 기자 설문과 자료 분석으로 과거 기사 검색의 필요성을 살피고, 검색 결과와 사건 흐름의 이해를 돕는 정보 구조와 화면 구체화.</p>
 <h2>팀 서비스의 주요 기능</h2>
 <ul>
 <li><b>검색과 기사 탐색:</b> 자연어 질문과 필수 키워드로 관련 기사를 찾고, 상세 검색 조건·관련도·최신순·결과 내 검색으로 탐색 범위 조정</li>
-<li><b>사건 흐름 파악:</b> 동일 사건의 보도를 묶어 연·월별 이슈 타임라인 제공. 달마다 주요 사건을 최대 3개까지 근거 기사와 함께 보여 주고, ‘기사가 몰린 달’에서 해당 월로 바로 이동</li>
+<li><b>사건 흐름 파악:</b> 동일 사건의 보도를 묶고 후속 기사를 연결해 연·월별 이슈 타임라인 제공. 달마다 주요 사건을 최대 3개까지 근거 기사와 함께 보여 주고, ‘기사가 몰린 달’에서 해당 월로 바로 이동</li>
 <li><b>월별 트렌드:</b> 연도별 보도량 그래프와 동일 보도를 포함한 월별 기사 수, 그달의 주요 이슈 확인</li>
 <li><b>자료 정리:</b> 검색어별 북마크 폴더, 일괄 저장·해제, 원문 링크 복사 및 CSV·PDF 저장</li>
 <li><b>트렌드 보고서:</b> 보고서 목차를 선택·추가하고 월별 보도 흐름과 대표 기사를 정리해 근거 기사 각주와 함께 PDF로 저장</li>
@@ -32,8 +33,8 @@
 </ul>
 <h2>데이터와 작동 방식</h2>
 <p>빅카인즈와 네이버 뉴스에서 수집한 주요 일간지 12곳의 기사 활용. 팀 GitHub 문서의 2026년 12월 4일 기준 기사 1,694,679건, 사건 묶음 약 21만 개. 네이버 뉴스는 매시간 수집하며, 검색과 집계에는 제목·키워드·언론사·보도일·원문 링크 등 메타데이터 활용</p>
-<p>팀은 n8n으로 모은 기사의 제목을 임베딩해, 제목이 비슷하고 보도 시점이 3일 이내인 기사를 같은 사건으로 묶는 구조 구현. 검색은 OpenAI API로 질문에서 조건을 추출한 뒤 키워드·기간·언론사 조건과 제목의 의미 유사도를 함께 조회하며, 타임라인·보고서의 문장 생성에도 OpenAI API 활용. 프론트엔드에는 React·Vite·Tailwind CSS, 서버와 데이터 처리에는 Python·FastAPI·PostgreSQL·pgvector 등 활용.</p>
-<p>12월 16일 최종본까지 팀은 줄임말·띄어쓰기·기간 표현처럼 질문마다 달라지는 표기를 점검하며 검색 결과를 반복 개선. 팀 GitHub 커밋 기록 기준 검색 QA 410라운드 진행</p>
+<p>팀은 n8n으로 모은 기사의 제목을 multilingual-e5-base 모델로 임베딩(문장의 의미를 숫자로 변환)해, 제목 유사도(코사인)가 0.92 이상이고 보도 시점이 3일 이내인 기사를 같은 사건으로 묶는 구조 구현. 검색은 OpenAI API로 질문에서 조건을 추출한 뒤 키워드·기간·언론사 조건과 제목의 의미 유사도를 함께 조회하며, 타임라인·보고서의 문장 생성에도 OpenAI API 활용. 프론트엔드에는 React·Vite·Tailwind CSS, 서버와 데이터 처리에는 Python·FastAPI·PostgreSQL·pgvector 등 활용.</p>
+<p>12월 16일 최종본까지 팀은 줄임말·띄어쓰기·기간 표현처럼 질문마다 달라지는 표기를 점검하며 검색 결과를 반복 개선. 팀 GitHub 커밋 기록 기준 검색 QA 410라운드 진행. 막바지에는 자주 쓰이는 낱말이 섞인 질문의 조회 속도를 개선하고, 타임라인의 사건 요약을 여러 묶음으로 나눠 동시에 생성하도록 변경</p>
 <h2>나의 주요 업무</h2>
 <ul>
 <li>기자 설문조사와 과거 기사 검색의 필요성을 파악하기 위한 자료 조사·분석</li>
@@ -46,12 +47,18 @@
 <p><b>흩어진 기사에서 사건의 흐름 파악</b> — 기사 제목·키워드·날짜로 관련 보도를 찾고, 같은 사건의 기사를 월별 타임라인으로 묶는 방식을 팀에서 구현</p>
 <p><b>검색 결과의 이해와 탐색</b> — 검색부터 시간 흐름·월별 추이·관련 기사로 이어지는 순서 정리 및 데이터 전달 화면 검토</p>
 <p><b>기사 재확인과 저장</b> — 동일 보도·후속 기사 확인과 북마크 재방문을 돕기 위한 정보·저장 동선 개선 제안</p>
+<h2>팀의 트러블 슈팅</h2>
+<p><b>기사 수 급증</b> — 네이버 뉴스가 언론사 구분 없이 저장되어 2026년 11월 기사가 407,919건까지 증가. 수집·검색·집계 대상을 주요 일간지 12곳으로 제한하고 대상 밖 기사를 정리해 65,832건으로 조정</p>
+<p><b>검색 결과 누락</b> — ‘배민 수수료 인상 자영업자 반발’처럼 필수어가 많아 0건이던 질문은 함께 등장하는 일이 적은 단어를 보조어로 바꿔 16건 검색. ‘gpt5’ 같은 줄임말은 별칭 사전을 적용해 4건에서 20건으로 개선</p>
+<p><b>다른 뜻의 기사 혼입</b> — ‘기아 야구선수 계약’ 검색에 자동차 기사가 섞이던 문제를, 계약·FA가 함께 있으면 야구단으로 해석하도록 개선</p>
+<p>수치 출처: 팀 최종 발표 자료</p>
 <h2>결과와 배운 점</h2>
 <ul>
 <li><b>나의 결과:</b> 검색·타임라인·월별 기사 추이·관련 기사·북마크를 연결한 독립형 UI 시안 정리</li>
 <li><b>배운 점:</b> 레퍼런스 분석과 반복 피드백을 통해 기능 목록을 사용자의 탐색 순서와 화면 인터랙션으로 구체화</li>
 <li><b>팀의 결과:</b> 기사 약 169만 건을 바탕으로 뉴스 검색·사건 묶음·타임라인·월별 트렌드·트렌드 분석 보고서·북마크 기능 구현, 실전융합프로젝트 장려상 수상</li>
 </ul>
+<section class="demo-video" id="dice-demo"><h2>최종 시연 영상</h2><p>‘지난달 삼성전자 주가 어땠어?’라는 질문으로 관련 기사, 타임라인, 월별 추이, 트렌드 보고서, 북마크를 차례로 살펴보는 약 1분 영상.</p><video controls preload="metadata" poster="assets/dice-demo-poster.jpg" playsinline aria-label="DICE 최종 시연 영상"><source src="assets/dice-demo.mp4" type="video/mp4">브라우저에서 영상을 재생할 수 없습니다. <a href="assets/dice-demo.mp4">시연 영상 다운로드</a></video></section>
 <section class="dice-screens" id="dice-screens"><h2>주요 화면</h2><div class="demo-links"><a href="https://desktop-jabiict.tailb0e017.ts.net/" target="_blank" rel="noopener noreferrer">DICE 서비스 접속하기 ↗</a></div><p>서비스 이용에는 로그인이 필요합니다. (ID : 1234 / PW : 12341234)</p><h3>검색 입력 화면</h3><p>검색어 입력 및 검색 결과 이동.</p><figure class="story-figure"><button type="button" class="image-open" aria-label="검색 입력 화면 크게 보기"><img src="assets/dice-desktop-search.jpg" alt="삼성전자 주가 검색 입력 화면" loading="lazy"></button><figcaption>검색 입력 화면 · 2026년 11월 27일 테스트 환경</figcaption></figure><h3>이슈 타임라인</h3><p>기사가 몰린 달과 월별 주요 사건 흐름 확인.</p><figure class="story-figure"><button type="button" class="image-open" aria-label="이슈 타임라인 크게 보기"><img src="assets/dice-github-timeline-20261203.jpg" alt="김도영 검색 결과의 기사가 몰린 달과 이슈 타임라인" loading="lazy"></button><figcaption>이슈 타임라인 · 팀 GitHub 공개 화면</figcaption></figure><h3>월별 기사 추이</h3><p>동일 보도를 포함한 월별 기사 수와 주요 이슈 확인.</p><figure class="story-figure"><button type="button" class="image-open" aria-label="월별 기사 추이 크게 보기"><img src="assets/dice-github-trend-20261203.jpg" alt="김도영 검색 결과의 월별 기사 추이와 주요 이슈" loading="lazy"></button><figcaption>월별 기사 추이 · 팀 GitHub 공개 화면</figcaption></figure><h3>관련 기사</h3><p>결과 내 검색, 동일 보도와 원문 링크 확인.</p><figure class="story-figure"><button type="button" class="image-open" aria-label="관련 기사 크게 보기"><img src="assets/dice-github-articles-20261203.jpg" alt="김도영 관련 기사와 동일 보도 목록" loading="lazy"></button><figcaption>관련 기사 · 팀 GitHub 공개 화면</figcaption></figure><h3>트렌드 분석 보고서</h3><p>목차 선택과 보고서 생성 결과 및 PDF 저장.</p><figure class="story-figure"><button type="button" class="image-open" aria-label="트렌드 분석 보고서 크게 보기"><img src="assets/dice-github-report-20261203.jpg" alt="김도영 트렌드 분석 보고서의 목차와 생성 결과" loading="lazy"></button><figcaption>트렌드 분석 보고서 · 팀 GitHub 공개 화면</figcaption></figure></section>
 <p><a href="https://github.com/dudqls4796/dna-news-research" target="_blank" rel="noopener">팀 프로젝트 GitHub 보기</a></p>
 </div></article><a class="project-back project-back-bottom" href="index.html#projects">프로젝트 목록으로</a></main><footer><div class="wrap footer"><b><img class="site-logo" src="assets/portfolio-logo-purple.svg" alt="임정현 포트폴리오"></b><span>© 2026 임정현. 사용자에게 필요한 경험을 고민합니다.</span><a href="#top">맨 위로</a></div></footer><dialog id="image-viewer" class="image-viewer" aria-label="이미지 크게 보기"><button type="button" class="viewer-close" aria-label="이미지 닫기">×</button><img alt=""></dialog><script src="image-viewer.js" defer></script></body></html>
